@@ -2397,7 +2397,7 @@
   ]},
 { "hdr": "DA17", "rax": "17", "dbg": true, "cmd": {"22": "2429"}, "freq": 3600,
   "signals": [
-    {"id": "GMC_HVBAT_NOM_V", "path": "Battery", "fmt": { "len": 16, "max": 1023, "div": 64, "unit": "volts" }, "name": "Traction battery nominal voltage", "description": "Constant rated (nominal) pack voltage, 352.1 V on a 2025 LYRIQ - identical while charging at 70% SOC and at rest at 80% SOC, so it is not a live measurement. Duplicates at 2428/242D/2434/2489."}
+    {"id": "GMC_HVBAT_NOM_V", "path": "Battery", "fmt": { "len": 16, "max": 1023, "div": 64, "unit": "volts" }, "name": "Traction battery nominal voltage", "description": "Not the nominal voltage and not a live pack voltage on a 2025 LYRIQ. Reads exactly 0x5806 (352.09 V) whenever the car is stopped, parked or charging, but 302-410 V while moving: it rises under discharge (383 V at +79 A) and falls under regen (314 V at -155 A), the opposite of a pack terminal voltage, and it follows vehicle acceleration (r = 0.90) more closely than pack current (r = 0.84). Meaning unknown. Hidden so it is not read as a pack voltage. Duplicates at 2428/242D/2434/2489 were only read at rest.", "hidden": true}
   ]},
 { "hdr": "DA18", "rax": "2AF118", "pri": "14", "fcm1": true, "dbg": true, "cmd": {"22": "1940"}, "freq": 1,
   "signals": [
@@ -2546,7 +2546,7 @@
   ]},
 { "hdr": "DA40", "rax": "40", "dbg": true, "cmd": {"22": "434F"}, "freq": 5,
   "signals": [
-    {"id": "GMC_HVBAT_T", "path": "Battery", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "nullmin": -40, "unit": "celsius" }, "name": "Traction battery temperature", "description": "Same encoding as Chevy Bolt 7E4 22434F. Raw 0x00 (-40 C) means no reading: during an unattended AC charge it was 0x00 in 644 of 710 replies, with the rest between 3 and 30 C."}
+    {"id": "GMC_HVBAT_T", "path": "Battery", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "nullmin": -40, "unit": "celsius" }, "name": "Traction battery temperature", "description": "Probably not a temperature on a 2025 LYRIQ, though the Chevy Bolt 7E4 22434F is one with this encoding. Raw 0x60 (56 C) on 431 of 434 samples of a drive while the coolant reads 40E5 and 40E6 stayed between 14 and 37 C; raw 0x46 (30 C) parked and in nearly every sample of later charges; it fell from 0x5F to 0x46 within 4 s of parking. It read 0x64 for one sample of a charge, the same sample in which 443C and 4441 read 0x64. Raw 0x00 (-40 C) means no reading: during an unattended AC charge it was 0x00 in 644 of 710 replies. Behaves like a status or percent byte; meaning unknown. Hidden so it is not read as the pack temperature.", "hidden": true}
   ]},
 { "hdr": "DA40", "rax": "40", "dbg": true, "cmd": {"22": "448F"}, "freq": 30,
   "signals": [
